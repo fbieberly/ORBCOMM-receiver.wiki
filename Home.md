@@ -21,11 +21,16 @@ Here are some specifics:
 + Frequency: There are multiple channels between 137 - 138 MHz
     + Each satellite transmits on two channels. I have identified these channels and hard coded their values into the sat_db.py file. The channels are configurable, so in the future they may change.
 
+Each of the second generation satellites will transmit two channels of data. In the receiver that I've written, only one (the lower frequency) channel is decoded.  
 
 ## What you need
 This code was written specifically to work with an RTLSDR. If you don't have one already, I recommend the RTLSDR V3 dongle that you can get from the rtl-sdr.com store (https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/). I've purchased several and they've always worked well. Also, the dipole antenna that comes with that kit (or is sold separately) is cheap and handy.  
 
+Here is a photo of my setup.
+![receiver.jpg](images/receiver.jpg?raw=true "Title")
+
 Additionally, I found it extremely useful (almost required) to have the Broadcast FM Band-Stop Filter.  
+
 I only support linux at this time. I have only tested on Ubuntu 18.04. If anyone wants to explore Windows compatibility, I'll gladly test and accept a pull request.  
 
 ## Other software
