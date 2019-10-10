@@ -18,6 +18,7 @@ Here are some specifics:
 + Transmit power: +12 dBW EIRP
 + Baud: 4800 bps
 + Modulation: Symmetrical Differential Phase Shift Keying (SDPSK)
+    + DPSK but with +/- 90 degree phase shifts instead of 0/180 phase shifts
 + Frequency: There are multiple channels between 137 - 138 MHz
     + Each satellite transmits on two channels. I have identified these channels and hard coded their values into the sat_db.py file. The channels are configurable, so in the future they may change.
 
@@ -26,12 +27,26 @@ Each of the second generation satellites will transmit two channels of data. In 
 ## What you need
 This code was written specifically to work with an RTLSDR. If you don't have one already, I recommend the RTLSDR V3 dongle that you can get from the rtl-sdr.com store (https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/). I've purchased several and they've always worked well. Also, the dipole antenna that comes with that kit (or is sold separately) is cheap and handy.  
 
-Here is a photo of my setup.
-![receiver.jpg](images/receiver.jpg?raw=true "Title")
-
 Additionally, I found it extremely useful (almost required) to have the Broadcast FM Band-Stop Filter.  
 
+Here is a photo of my setup.
+![receiver.jpg](images/receiver.jpg?raw=true "receiver.jpg")
+
+The laptop that I use to run the software has an Intel i7 CPU from 2012. The code is multithreaded and for the most part it seems to run fine for me. I don't think it would run on a Raspberry Pi without some changes to the code (but I haven't tried it either).  
+
 I only support linux at this time. I have only tested on Ubuntu 18.04. If anyone wants to explore Windows compatibility, I'll gladly test and accept a pull request.  
+
+## Realtime results
+You can use the code to record signals offline and decode later. Alternatively, you can run the realtime receiver.
+
+Here is a screenshot from the realtime decoder.
+![plot.jpg](images/plot.jpg?raw=true "plot.jpg")
+
+Everything is plotted with Matplotlib which comes with some limitations. Interacting with the plotting window blocks the main thread and will eventually cause the program to crash when some internal buffers overflow. My main purpose for this software was to learn the signal processing and to extract the decoded data from the signal. This GUI was definitely a last priority.  
+
+I know my phase recovery loop needs work.  
+
+I've noticed that the realtime code seems to lose track of the phase or timing of the signal pretty often. I'm unsure why. It is much more robust when using recorded data. It makes me wonder if there could be a problem with dropping samples from the RTLSDR. To fix it, the realtime receiver will reset all of its internal data when too many packets fail to pass checksum. Becuase of this, you shouldn't expect to get every packet that is transmitted.  
 
 ## Other software
 I used [GQRX] and [gPredict] a lot while I was writing this code.  
