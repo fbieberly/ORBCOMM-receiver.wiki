@@ -42,7 +42,9 @@ You can record the satellite signals and then later decode them offline with the
 Here is the output of the file decoder.
 ![file_decode.jpg](images/file_decode.jpg?raw=true "file_decode.jpg")
 
+
 I included a couple data files in the repo. You should be able to run the file_decoder.py script to generate the same plots you see above. It works without an RTLSDR, so you can clone the repo and play around with the signal processing.  
+
 
 ## Realtime results
 When you run the realtime receiver, you get a GUI that shows some interesting information.
@@ -54,7 +56,7 @@ Everything is plotted with Matplotlib which comes with some limitations. Interac
 
 I know my phase recovery loop needs work.  
 
-I've noticed that the realtime code seems to lose track of the phase or timing of the signal pretty often. I'm unsure why. It is much more robust when using recorded data. It makes me wonder if there could be a problem with dropping samples from the RTLSDR. To fix it, the realtime receiver will reset all of its internal data when too many packets fail to pass checksum. Becuase of this, you shouldn't expect to get every packet that is transmitted.  
+I've noticed that the realtime code seems to lose track of the phase or timing of the signal pretty often. I'm unsure why. It is much more robust when using recorded data. It makes me wonder if there could be a problem with dropping samples from the RTLSDR. To fix it, the realtime receiver will reset all of its internal data when too many packets fail to pass checksum. Because of this, you shouldn't expect to get every packet that is transmitted.  
 
 ## Other software
 I used [GQRX] and [gPredict] a lot while I was writing this code.  
