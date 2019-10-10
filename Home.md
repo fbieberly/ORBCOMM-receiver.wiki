@@ -7,7 +7,7 @@ The wikipedia article covers a lot of information:
 https://en.wikipedia.org/wiki/Orbcomm  
 https://en.wikipedia.org/wiki/Orbcomm_(satellite)  
 
-In some (not extensive) tests that I've run, I have received signals from 11 of the 50 satellites still in orbit. They are mostly the second generation (OG-2) satellites. It seems that generation had a problem with the power bus and several of the satellites have been lost. The wikipedia article says that there should be 12 operational OG-2 satellites, but I can't seem to receive the last one.  
+In some (not extensive) tests that I've run, I have received signals from 11 of the 50 satellites still in orbit. They are mostly the second generation (OG-2) satellites. It seems that generation had a problem with the power bus and several of the satellites have been lost. The wikipedia article says that there should be 12 operational OG-2 satellites, but I can't seem to receive the last one. I suspect that some of the first generation satellites still work, but most of the traffic has been moved to the newer satellites.  
 
 ## ORBCOMM transmissions
 The ORBCOMM satellites have several nice characteristics that make receiving them with a software defined radio easy. They transmit constantly. They transmit with a lot of power. They transmit at 137 MHz which is an easy frequency to receive (there are some really cheap dipole antennas that work well).  
@@ -42,7 +42,7 @@ You can record the satellite signals and then later decode them offline with the
 Here is the output of the file decoder.
 ![file_decode.jpg](images/file_decode.jpg?raw=true "file_decode.jpg")
 
-I included a couple data files in the repo. You should be able to run the file_decoder.py script to generate the same files you see above. It works without an RTLSDR, so you can clone the repo and play around with the signal processing.  
+I included a couple data files in the repo. You should be able to run the file_decoder.py script to generate the same plots you see above. It works without an RTLSDR, so you can clone the repo and play around with the signal processing.  
 
 ## Realtime results
 When you run the realtime receiver, you get a GUI that shows some interesting information.
