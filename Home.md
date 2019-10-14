@@ -32,7 +32,7 @@ Additionally, I found it extremely useful (almost required) to have the Broadcas
 Here is a photo of my setup.
 ![receiver.jpg](images/receiver.jpg?raw=true "receiver.jpg")
 
-The laptop that I use to run the software has an Intel i7 CPU from 2012. The code is multithreaded and processes the samples in about 50% of the time that it takes to record them. I don't think it would run on a Raspberry Pi without some changes to the code (but I haven't tried it either).  
+The laptop that I use to run the software has an Intel i7 CPU from 2012. The code is multithreaded and processes the samples in about 50% of the time that it takes to record them. I don't think it would run on a Raspberry Pi without some changes to the code (but I haven't tried it either). The realtime receiver will display a parameter called "time ratio". It represents the amount of time required to process the samples divided by the time needed to record the samples. If the time ratio is greater than 1.0, your computer is processing samples slower than they are coming in. In that case, the program will exit once the internal buffers get too full. 
 
 I only support linux at this time. I have only tested on Ubuntu 18.04. If anyone wants to explore Windows compatibility, I'll gladly test and accept a pull request.  
 
@@ -58,11 +58,14 @@ When you run the realtime receiver, you get a GUI that shows some interesting in
 Here is a screenshot from the realtime decoder.
 ![plot.jpg](images/plot.jpg?raw=true "plot.jpg")
 
-Everything is plotted with Matplotlib which comes with some limitations. Interacting with the plotting window blocks the main thread and will eventually cause the program to crash when some internal buffers overflow. My main purpose for this software was to learn the signal processing and to extract the decoded data from the signal. This GUI was definitely a last priority.  
+Everything is plotted with Matplotlib which comes with some limitations. Interacting with the plotting window blocks the main thread and will eventually cause the program to exit when some internal buffers overflow. My main purpose for this software was to learn the signal processing and to extract the decoded data from the signal. This GUI was definitely a last priority.  
+By default, the plotting is turned on. However, if you don't care about the plotting or if it is slowing down your processing too much, you can turn it off by setting realtime_plotting to False in the CONFIG.py file. If you do that, the realtime receiver will just print out all of the packets that are received.  
 
 I know my phase recovery loop needs work.  
 
 I've noticed that the realtime code seems to lose track of the phase or timing of the signal pretty often. I'm unsure why. It is much more robust when using recorded data. It makes me wonder if there could be a problem with dropping samples from the RTLSDR. To fix it, the realtime receiver will reset all of its internal data when too many packets fail to pass checksum. Because of this, you shouldn't expect to get every packet that is transmitted.  
+If the ORBCOMM signal is too weak to be successfully decoded, you will see an output in the terminal that says "RESETTING!" many times. That is normal, the decoder is clearing out some of the internal values for timing/phase recovery loops, etc. Once the signal becomes strong enough, it will stop resetting and it will start printing out packet information.  
+
 
 ## Other software
 I used [GQRX] and [gPredict] a lot while I was writing this code.  
