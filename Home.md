@@ -73,8 +73,8 @@ I used [GQRX] and [gPredict] a lot while I was writing this code.
 [GQRX] is really helpful to visualize the spectrum in your area, to notice interference, and to observe the signal strength of the ORBCOMM satellites while they are overhead.  
 
 [gPredict] is useful to understand where the satellites are around the globe and also how they pass overhead.  
-If you are going to use gPredict to see where the satellites are and when they will be overhead, here is the list of satellites that I believe are currently transmitting (last updated November 2021):
-+ ORBCOMM FM36
+If you are going to use gPredict to see where the satellites are and when they will be overhead, here is the list of satellites that I believe are currently transmitting (last updated February 2024):
++ ORBCOMM FM36 (I'm not sure about this one)
 + ORBCOMM FM107
 + ORBCOMM FM108
 + ORBCOMM FM109
